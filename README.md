@@ -25,6 +25,15 @@ npx mcp-doctor lint tools.json
 npx mcp-doctor probe node ./my-mcp-server.js
 ```
 
+## Description token budget
+
+The default lint checks warn about descriptions above an estimated 256-token
+budget (roughly 1 KiB of UTF-8 text). The estimate is UTF-8 bytes divided by four,
+rounded up. It is intentionally lightweight and not an exact count for any model
+or a protocol limit. Long descriptions can still be valid: this warning does not
+make the CLI fail. Missing or short descriptions are handled by the existing
+description-quality check.
+
 ## Contributing
 
 Add a new check in 2 minutes — see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -35,7 +44,7 @@ Add a new check in 2 minutes — see [CONTRIBUTING.md](CONTRIBUTING.md).
 2. Add `duplicate-tool-name` check
 3. Add `nested-schema-depth` check for overly complex tool schemas
 4. Add `enum-empty` check flagging empty `enum: []` arrays
-5. Add `description-token-budget` warning for bloated tool descriptions
+5. Add `description-token-budget` warning for bloated tool descriptions (implemented)
 6. Add `additional-properties` strict-mode recommendation check
 7. Add `resources-list-probe` checking MCP `resources/list`
 8. Add `prompts-list-probe` checking MCP `prompts/list`
