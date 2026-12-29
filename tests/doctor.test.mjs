@@ -32,3 +32,12 @@ test('probes a live stdio mock MCP JSON-RPC 2.0 server', async () => {
   assert.equal(res.tools.length, 1);
   assert.equal(res.tools[0].name, 'ping_tool');
 });
+
+test('reports each duplicate tool name once, scoped to each lint invocation', () => {
+  const makeTool = name => ({ name, description: 'Valid description here.', inputSchema: { type: 'object', properties: {} } });
+  const duplicates = tools => lintTools(tools).filter(issue => issue.check === 'duplicate-tool-name');
+  assert.deepEqual(duplicates(['ping', 'pong', 'ping', 'ping', 'pong', 'Ping', undefined, undefined].map(makeTool)).map(issue => [issue.target, issue.severity]), [['ping', 'error'], ['pong', 'error']]);
+  assert.deepEqual(duplicates(['ping', 'Ping', 'pong'].map(makeTool)), []);
+  assert.deepEqual(duplicates([]), []);
+  assert.deepEqual(lintTools(['ping', 'ping'].map(makeTool), []), []);
+});

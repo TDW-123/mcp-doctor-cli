@@ -15,6 +15,7 @@ export interface DoctorCheck {
   readonly id: string;
   readonly description: string;
   checkTool(tool: McpToolDef): DiagnosticIssue[];
+  checkTools?(tools: readonly McpToolDef[]): DiagnosticIssue[];
 }
 
 export function isRecord(v: unknown): v is Record<string, unknown> {
